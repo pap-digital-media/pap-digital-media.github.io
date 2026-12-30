@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAP Web Solutions | We push you profit</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:auto;width:min(88%,1220px);background:radial-gradient(ellipse at 82% 14%,#382064,transparent 36%),#130931;color:white;font:17px Arial,sans-serif}
+header,nav,footer,figure div{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:24px 0}
+header img,footer img{width:125px}
+a{color:inherit;text-decoration:none}
+a:hover,span{color:#ff5917}
+button,.cta{background:#ff5917;color:#130931;border:0;border-radius:40px;padding:15px 22px;font:bold 16px Arial;cursor:pointer;transition:transform .25s}
+button:hover,.cta:hover{transform:translateY(-4px);color:#130931}
+.hero,#contact,.grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}
+.hero{padding:7vw 0}
+h1,h2,h3{margin:0;letter-spacing:-.055em}
+h1{font-size:clamp(58px,7.6vw,110px);line-height:.94}
+h2{font-size:clamp(40px,5vw,72px);margin-bottom:40px}
+h3{font-size:25px;margin-top:18px}
+p{color:#d8d2e7;line-height:1.65;margin:24px 0 38px;max-width:460px}
+small{display:block;color:#ff702f;text-transform:uppercase;letter-spacing:.16em;font-weight:bold;margin-bottom:20px}
+figure{margin:0;animation:rise .8s ease-out}
+main img{width:100%;display:block;border-radius:14px;transition:transform .4s}
+figure img{box-shadow:0 24px 60px #070219aa;border:6px solid #ffffff22}
+figure button{background:#ffffff18;color:white;padding:10px 14px;font-size:20px}
+#caption{margin-right:auto;font-weight:bold}
+section,footer{border-top:1px solid #ffffff25}
+section{padding:72px 0}
+.grid{grid-template-columns:repeat(3,1fr);gap:36px 24px;align-items:start}
+.grid div{border-top:2px solid #ff5917}
+.grid a:hover img{transform:scale(1.025)}
+label{display:block;margin-bottom:18px}
+input,select,textarea{display:block;width:100%;padding:15px;background:#241944;color:white;border:1px solid #655682;border-radius:10px;margin-top:8px;font:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}}
+@media(max-width:800px){
+.hero,#contact,.grid{grid-template-columns:1fr;gap:40px}
+header{flex-wrap:wrap;gap:12px}
+nav{order:3;width:100%;font-size:15px}
+header img{width:100px}
+.cta{padding:13px 16px}
+.hero,section{padding:48px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<header id="top"><img src="logo.png" alt="PAP Web Solutions"><nav><a href="#services">Services</a><a href="#work">Clients</a><a href="#contact">Contact us</a></nav><a class="cta" href="#contact">Start a project ↗</a></header>
+<main>
+<div class="hero"><div><small>PAP Web Solutions</small><h1>We push<br>you <span>profit.</span></h1>
+<p>We build websites, create custom CRM software and manage social media to help businesses reach customers and turn enquiries into sales.</p>
+<a class="cta" href="#work">Explore our work ↓</a></div>
+<figure><img id="preview" src="1.jpg" alt="Fair Formula Cosmetics website"><div><a id="caption" href="#work" aria-live="polite">Fair Formula Cosmetics ↗</a><button aria-label="Previous project" id="prev">←</button><button aria-label="Next project" id="next">→</button></div></figure></div>
+<section id="services"><small>Services</small><h2>How we help</h2>
+<div class="grid">
+<div><h3>Website development</h3><p>From landing pages to online stores, we design for mobile and help customers find your business through search.</p></div>
+<div><h3>Custom CRM software</h3><p>Track leads, assign follow-ups and see where each deal stands in a CRM built around your sales process.</p></div>
+<div><h3>Social media management</h3><p>We plan your content, create posts and reels, and track which topics bring people to your business.</p></div>
+</div></section>
+<section id="work"><small>Client portfolio</small><h2>Selected websites</h2><div class="grid">
+<a href="https://yashvora75.github.io/nikhil-demo/"><img src="1.jpg" alt=""><h3>Fair Formula Cosmetics ↗</h3></a>
+<a href="https://vistaarapaar.com"><img src="2.jpg" alt=""><h3>Vistaar Apaar ↗</h3></a>
+<a href="https://deltazen.co.in"><img src="3.jpg" alt=""><h3>DeltaZen ↗</h3></a>
+<a href="https://antraasilver.com"><img src="4.jpg" alt=""><h3>Antraa Silver ↗</h3></a>
+<a href="https://yashvora75.github.io/ga-demands/"><img src="5.jpg" alt=""><h3>GA Demands ↗</h3></a>
+<a href="https://brillbrainsconsultants.com"><img src="6.jpg" alt=""><h3>BrillBrains Consultants ↗</h3></a>
+</div></section>
+<section id="contact"><div><small>Contact us</small><h2>Let’s talk about your <span>project.</span></h2><p>Tell us what you need. You can review your message in WhatsApp before sending it.</p></div>
+<form><label>Your name<input name="client" autocomplete="name" required></label>
+<label>Service<select name="service"><option>Website development</option><option>Custom CRM software</option><option>Social media management</option><option>Multiple services</option></select></label>
+<label>Project details<textarea name="details" rows="4"></textarea></label>
+<button>Continue to WhatsApp ↗</button></form></section>
+</main>
+<footer><img src="logo.png" alt="PAP Web Solutions"><a href="#top">Back to top ↑</a></footer>
+<script>
+const projects=document.querySelectorAll('#work a')
+const preview=document.querySelector('#preview')
+const caption=document.querySelector('#caption')
+let current=0
+function showProject(step){
+ current=(current+step+projects.length)%projects.length
+ const project=projects[current]
+ preview.src=project.querySelector('img').src
+ caption.textContent=project.textContent
+ caption.href=project.href
+ preview.alt=caption.textContent.replace('↗','website')
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   preview.animate([{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'none'}],350)
+}
+showProject(0)
+document.querySelector('#prev').onclick=()=>showProject(-1)
+document.querySelector('#next').onclick=()=>showProject(1)
+document.querySelector('form').onsubmit=event=>{
+ event.preventDefault()
+ const fields=new FormData(event.target)
+ const message='Hi PAP Web Solutions, I’m '+fields.get('client')+'. I’m interested in '+fields.get('service')+'.\n'+fields.get('details')
+ location.href='https://wa.me/918928176850?text='+encodeURIComponent(message)
+}
+</script>
+</html>
